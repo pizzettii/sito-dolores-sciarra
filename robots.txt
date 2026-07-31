@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pizzettii.github.io/sito-dolores-sciarra/sitemap.xml

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti | Dott.ssa Dolores Sciarra, Psicologa a Padova</title>
+<meta name="description" content="Contatta la dott.ssa Dolores Sciarra, psicologa a Padova e online. Modulo di contatto riservato, email e telefono per fissare un primo colloquio conoscitivo.">
+<link rel="canonical" href="https://pizzettii.github.io/sito-dolores-sciarra/contatti.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Contatti | Dott.ssa Dolores Sciarra, Psicologa a Padova">
+<meta property="og:description" content="Contatta la dott.ssa Dolores Sciarra, psicologa a Padova e online. Modulo di contatto riservato, email e telefono per fissare un primo colloquio conoscitivo.">
+<meta property="og:url" content="https://pizzettii.github.io/sito-dolores-sciarra/contatti.html">
+<meta property="og:site_name" content="Dott.ssa Dolores Sciarra &mdash; Psicologa">
+<meta name="theme-color" content="#26635C">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<a class="skip-link" href="#contenuto">Vai al contenuto principale</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__name">Dolores Sciarra</span>
+      <span class="brand__role">Psicologa</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principale">
+      <span class="nav-toggle__bars" aria-hidden="true"></span> Menu
+    </button>
+    <nav class="nav" id="nav-principale" data-open="false" aria-label="Navigazione principale">
+      <ul class="nav__list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chi-sono.html">Chi sono</a></li>
+        <li><a href="approccio.html">Approccio</a></li>
+        <li><a href="aree-di-intervento.html">Aree di intervento</a></li>
+        <li><a href="gioco-azzardo-e-dipendenze.html">Gioco d'azzardo</a></li>
+        <li><a href="come-lavoro.html">Come lavoro</a></li>
+        <li><a href="domande-frequenti.html">Domande frequenti</a></li>
+        <li class="nav__cta"><a href="contatti.html" aria-current="page">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenuto">
+
+<section class="section">
+  <div class="container narrow">
+    <p class="eyebrow reveal">Contatti</p>
+    <h1 class="reveal">Scrivimi</h1>
+    <p class="lead reveal">Non serve sapere gi&agrave; cosa dire, n&eacute; avere le idee chiare. Bastano poche righe per iniziare: ti rispondo di solito entro due giorni lavorativi.</p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="grid grid--2">
+      <div class="reveal">
+        <h2>Modulo di contatto</h2>
+        <p>I campi contrassegnati con l'asterisco sono obbligatori.</p>
+
+        <div class="form-status" id="form-status" hidden></div>
+
+        <!-- CONFIGURAZIONE INVIO:
+             sostituisci action="SOSTITUIRE-CON-ENDPOINT" con l'endpoint del servizio scelto.
+             Esempio Formspree:  action="https://formspree.io/f/xxxxxxxx"
+             Su Netlify basta invece l'attributo data-netlify="true" (gia' presente). -->
+        <form class="form" id="form-contatti" method="post" action="SOSTITUIRE-CON-ENDPOINT"
+              name="contatti" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="contatti">
+          <p hidden><label>Non compilare questo campo: <input name="bot-field"></label></p>
+
+          <div class="field">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" autocomplete="given-name" required>
+            <p class="field-error" id="nome-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <p class="hint">La uso solo per risponderti.</p>
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Telefono <span class="hint">(facoltativo)</span></label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+            <p class="hint">Compilalo solo se preferisci essere ricontattato per telefono.</p>
+            <p class="field-error" id="telefono-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="motivo">Di cosa vorresti parlare?</label>
+            <select id="motivo" name="motivo">
+              <option value="">Preferisco non specificare</option>
+              <option>Gioco d'azzardo</option>
+              <option>Altra dipendenza comportamentale</option>
+              <option>Ansia, stress, gestione delle emozioni</option>
+              <option>Sono un familiare e chiedo per un'altra persona</option>
+              <option>Altro</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="messaggio">Messaggio *</label>
+            <textarea id="messaggio" name="messaggio" required></textarea>
+            <p class="hint">Non servono dettagli clinici: scrivi solo quello con cui ti senti a tuo agio.</p>
+            <p class="field-error" id="messaggio-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field field--check">
+            <input type="checkbox" id="consenso" name="consenso" value="si" required>
+            <label for="consenso">Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta. *</label>
+            <p class="field-error" id="consenso-error" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <button class="btn btn--primary" type="submit">Invia il messaggio</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="reveal">
+        <h2>Recapiti</h2>
+        <ul class="contact-list">
+          <li>
+            <span class="label">Email</span>
+            <a href="mailto:scrivimi@esempio.it">scrivimi@esempio.it</a>
+          </li>
+          <li>
+            <span class="label">Telefono</span>
+            <a href="tel:+390000000000">+39 000 000 0000</a><br>
+            <span class="hint">Se non rispondo sto lavorando: lascia un messaggio e ti richiamo.</span>
+          </li>
+          <li>
+            <span class="label">Dove</span>
+            Sedute online in videochiamata<br>
+            e in presenza nella zona di Padova, su appuntamento.
+          </li>
+        </ul>
+
+        <div class="callout">
+          <h3>Cosa succede dopo che hai scritto</h3>
+          <p>Leggo personalmente ogni messaggio. Ti rispondo di solito entro due giorni lavorativi, per proporti un primo colloquio conoscitivo o, se il tuo bisogno richiede un altro tipo di intervento, per indicarti a chi rivolgerti.</p>
+          <p>I dati che inserisci nel modulo servono solo a questo. Non vengono usati per invii pubblicitari e non vengono ceduti a terzi.</p>
+        </div>
+
+        <div class="callout callout--warn">
+          <h3>In caso di emergenza</h3>
+          <p>Questo modulo non &egrave; un canale di emergenza e non garantisce risposte immediate. Se sei in pericolo o in una situazione di crisi, chiama il <strong>112</strong> o rivolgiti al Pronto Soccorso.</p>
+          <p>Per il gioco d'azzardo &egrave; attivo il numero verde anonimo e gratuito dell'Istituto Superiore di Sanit&agrave;: <a href="tel:800558822">800 558822</a>, dal luned&igrave; al venerd&igrave;.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <h2>Parlarne &egrave; il primo passo</h2>
+        <p>Se stai leggendo queste righe, probabilmente qualcosa gi&agrave; ti sta stretto. Scrivimi: il primo contatto serve solo a capire se posso esserti utile.</p>
+        <p><a href="contatti.html">Vai alla pagina contatti</a></p>
+      </div>
+      <div>
+        <p class="footer__title">Il sito</p>
+        <ul class="footer__list">
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="approccio.html">Approccio</a></li>
+          <li><a href="aree-di-intervento.html">Aree di intervento</a></li>
+          <li><a href="gioco-azzardo-e-dipendenze.html">Gioco d'azzardo e dipendenze</a></li>
+          <li><a href="come-lavoro.html">Come lavoro</a></li>
+          <li><a href="domande-frequenti.html">Domande frequenti</a></li>
+          <li><a href="privacy.html">Privacy e cookie</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Contatti</p>
+        <ul class="footer__list">
+          <li><a href="mailto:scrivimi@esempio.it">scrivimi@esempio.it</a></li>
+          <li><a href="tel:+390000000000">+39 000 000 0000</a></li>
+          <li>Sedute online e in presenza<br>nella zona di Padova</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p><strong>Dott.ssa Dolores Sciarra</strong> &mdash; Psicologa &mdash; Iscrizione all'Ordine delle Psicologhe e degli Psicologi del Veneto n. 00000 &mdash; P. IVA 00000000000</p>
+      <p>Questo sito ha finalit&agrave; informative e non sostituisce una valutazione clinica. <strong>Non &egrave; un servizio di emergenza:</strong> in caso di urgenza chiama il 112 o rivolgiti al Pronto Soccorso pi&ugrave; vicino.</p>
+      <p>&copy; <span data-anno>2026</span> Dolores Sciarra. Tutti i diritti riservati.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
