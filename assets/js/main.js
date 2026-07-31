@@ -200,3 +200,43 @@
 
   document.querySelectorAll("form[data-validate]").forEach(preparaForm);
 })();
+
+/* =========================================================
+   Accordion responsivo e sidebar ancorata (pagina Aree di intervento)
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* --- Accordion: chiuso su mobile, aperto da tablet in su --- */
+  var acc = Array.prototype.slice.call(document.querySelectorAll("details.acc"));
+  if (acc.length) {
+    var mq = window.matchMedia("(min-width: 700px)");
+    function adatta(e) {
+      acc.forEach(function (d) { d.open = e.matches; });
+    }
+    adatta(mq);
+    if (mq.addEventListener) { mq.addEventListener("change", adatta); }
+    else if (mq.addListener) { mq.addListener(adatta); }
+  }
+
+  /* --- Sidebar: evidenzia la sezione visibile --- */
+  var voci = Array.prototype.slice.call(document.querySelectorAll(".sidebar__nav a[href^='#']"));
+  if (!voci.length || !("IntersectionObserver" in window)) { return; }
+
+  var mappa = {};
+  var sezioni = [];
+  voci.forEach(function (a) {
+    var t = document.getElementById(a.getAttribute("href").slice(1));
+    if (t) { mappa[t.id] = a; sezioni.push(t); }
+  });
+
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) { return; }
+      voci.forEach(function (a) { a.removeAttribute("aria-current"); });
+      if (mappa[e.target.id]) { mappa[e.target.id].setAttribute("aria-current", "true"); }
+    });
+  }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+
+  sezioni.forEach(function (s) { spy.observe(s); });
+})();

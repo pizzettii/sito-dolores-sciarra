@@ -74,7 +74,10 @@
         <form class="form" id="form-contatti" method="post" action="SOSTITUIRE-CON-ENDPOINT"
               name="contatti" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
           <input type="hidden" name="form-name" value="contatti">
-          <p hidden><label>Non compilare questo campo: <input name="bot-field"></label></p>
+          <div class="honeypot" aria-hidden="true">
+            <label for="c-bot">Lascia vuoto questo campo</label>
+            <input type="text" id="c-bot" name="bot-field" tabindex="-1" autocomplete="off">
+          </div>
 
           <div class="field">
             <label for="nome">Nome *</label>

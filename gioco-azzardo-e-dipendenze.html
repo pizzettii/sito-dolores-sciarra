@@ -224,7 +224,10 @@
             name="contatti-gioco" data-netlify="true" netlify-honeypot="bot-field"
             data-status="form-status-gioco" data-validate novalidate>
         <input type="hidden" name="form-name" value="contatti-gioco">
-        <p hidden><label>Non compilare questo campo: <input name="bot-field"></label></p>
+        <div class="honeypot" aria-hidden="true">
+            <label for="c-bot">Lascia vuoto questo campo</label>
+            <input type="text" id="c-bot" name="bot-field" tabindex="-1" autocomplete="off">
+          </div>
 
         <div class="field">
           <label for="gioco-nome">Nome *</label>
