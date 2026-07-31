@@ -1,13 +1,13 @@
 /* =========================================================
    Dolores Sciarra — Psicologa
-   Script del sito: menu mobile, animazioni, form contatti
+   Menu, sottomenu, animazioni, validazione dei moduli
    ========================================================= */
 (function () {
   "use strict";
 
   document.documentElement.classList.remove("no-js");
 
-  /* ---------- 1. Menu di navigazione su mobile ---------- */
+  /* ---------- 1. Menu principale su mobile ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("nav-principale");
 
@@ -17,21 +17,57 @@
       nav.setAttribute("data-open", String(!open));
       toggle.setAttribute("aria-expanded", String(!open));
     });
+  }
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.getAttribute("data-open") === "true") {
-        nav.setAttribute("data-open", "false");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.focus();
-      }
+  /* ---------- 2. Sottomenu (pattern disclosure) ---------- */
+  var subToggles = Array.prototype.slice.call(document.querySelectorAll(".nav__sub-toggle"));
+
+  function chiudiSottomenu(escluso) {
+    subToggles.forEach(function (btn) {
+      if (btn === escluso) { return; }
+      btn.parentNode.setAttribute("data-open", "false");
+      btn.setAttribute("aria-expanded", "false");
     });
   }
 
-  /* ---------- 2. Anno corrente nel footer ---------- */
-  var anni = document.querySelectorAll("[data-anno]");
-  anni.forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+  subToggles.forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var li = btn.parentNode;
+      var open = li.getAttribute("data-open") === "true";
+      chiudiSottomenu(btn);
+      li.setAttribute("data-open", String(!open));
+      btn.setAttribute("aria-expanded", String(!open));
+    });
+  });
 
-  /* ---------- 3. Comparsa graduale dei blocchi ---------- */
+  // Clic fuori: chiude i sottomenu aperti
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".nav__item--has-sub")) { chiudiSottomenu(null); }
+  });
+
+  // Esc: chiude prima il sottomenu, poi il menu principale
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") { return; }
+    var apertoSub = document.querySelector('.nav__item--has-sub[data-open="true"]');
+    if (apertoSub) {
+      chiudiSottomenu(null);
+      var b = apertoSub.querySelector(".nav__sub-toggle");
+      if (b) { b.focus(); }
+      return;
+    }
+    if (nav && nav.getAttribute("data-open") === "true") {
+      nav.setAttribute("data-open", "false");
+      if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+    }
+  });
+
+  /* ---------- 3. Anno corrente nel footer ---------- */
+  document.querySelectorAll("[data-anno]").forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+
+  /* ---------- 4. Comparsa graduale dei blocchi ---------- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var blocks = document.querySelectorAll(".reveal");
 
@@ -49,112 +85,118 @@
     blocks.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- 4. Form contatti: validazione e invio ---------- */
-  var form = document.getElementById("form-contatti");
-  if (!form) { return; }
-
-  var status = document.getElementById("form-status");
-
-  function showError(input, message) {
-    var box = document.getElementById(input.id + "-error");
-    input.setAttribute("aria-invalid", "true");
-    if (box) { box.textContent = message; }
+  /* ---------- 5. Validazione dei moduli ---------- */
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); }
+  function isTelefono(v) {
+    return /^[0-9+\s().-]{6,20}$/.test(v) && (v.replace(/\D/g, "").length >= 6);
   }
 
-  function clearError(input) {
-    var box = document.getElementById(input.id + "-error");
-    input.removeAttribute("aria-invalid");
-    if (box) { box.textContent = ""; }
+  function messaggioErrore(el) {
+    var vuoto = el.getAttribute("data-msg") || "Questo campo è obbligatorio.";
+    var formato = el.getAttribute("data-msg-format") || "Controlla il formato di questo campo.";
+    var regola = el.getAttribute("data-rule") || "";
+    var min = parseInt(el.getAttribute("data-min") || "0", 10);
+
+    if (el.type === "checkbox") { return el.checked ? "" : vuoto; }
+
+    var v = el.value.trim();
+    if (v === "") { return el.required ? vuoto : ""; }
+    if (regola === "email" && !isEmail(v)) { return formato; }
+    if (regola === "telefono" && !isTelefono(v)) { return formato; }
+    if (regola === "contatto" && !isEmail(v) && !isTelefono(v)) { return formato; }
+    if (min && v.length < min) { return vuoto; }
+    return "";
   }
 
-  function isEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value.trim());
-  }
+  function preparaForm(form) {
+    var statusId = form.getAttribute("data-status") || "form-status";
+    var status = document.getElementById(statusId);
+    var campi = Array.prototype.slice.call(
+      form.querySelectorAll("input[required], textarea[required], input[data-rule], textarea[data-rule]")
+    );
 
-  function setStatus(message, isError) {
-    if (!status) { return; }
-    status.textContent = message;
-    status.hidden = false;
-    status.classList.toggle("form-status--error", Boolean(isError));
-    status.setAttribute("role", "status");
-  }
+    function boxErrore(el) { return document.getElementById(el.id + "-error"); }
 
-  form.querySelectorAll("input, textarea, select").forEach(function (el) {
-    el.addEventListener("input", function () { clearError(el); });
-    el.addEventListener("change", function () { clearError(el); });
-  });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    var nome = form.elements["nome"];
-    var email = form.elements["email"];
-    var telefono = form.elements["telefono"];
-    var messaggio = form.elements["messaggio"];
-    var consenso = form.elements["consenso"];
-    var primoErrore = null;
-
-    [nome, email, telefono, messaggio, consenso].forEach(clearError);
-
-    if (nome.value.trim().length < 2) {
-      showError(nome, "Scrivi il nome con cui vuoi che ti risponda.");
-      primoErrore = primoErrore || nome;
-    }
-    if (!isEmail(email.value)) {
-      showError(email, "Controlla l'indirizzo email: serve per poterti rispondere.");
-      primoErrore = primoErrore || email;
-    }
-    if (telefono.value.trim() !== "" && !/^[0-9+\s().-]{6,20}$/.test(telefono.value.trim())) {
-      showError(telefono, "Il numero contiene caratteri non validi.");
-      primoErrore = primoErrore || telefono;
-    }
-    if (messaggio.value.trim().length < 10) {
-      showError(messaggio, "Scrivi almeno una frase: bastano poche righe.");
-      primoErrore = primoErrore || messaggio;
-    }
-    if (!consenso.checked) {
-      showError(consenso, "Per inviare il messaggio serve il consenso al trattamento dei dati.");
-      primoErrore = primoErrore || consenso;
+    function pulisci(el) {
+      el.removeAttribute("aria-invalid");
+      var b = boxErrore(el);
+      if (b) { b.textContent = ""; }
     }
 
-    if (primoErrore) {
-      setStatus("Il messaggio non è stato inviato: controlla i campi segnalati qui sotto.", true);
-      primoErrore.focus();
-      return;
+    function mostra(el, msg) {
+      el.setAttribute("aria-invalid", "true");
+      var b = boxErrore(el);
+      if (b) { b.textContent = msg; }
     }
 
-    var endpoint = form.getAttribute("action");
-
-    if (!endpoint || endpoint.indexOf("SOSTITUIRE") !== -1) {
-      setStatus(
-        "Anteprima: i dati sono corretti, ma il modulo non è ancora collegato a un servizio di invio. " +
-        "Vedi il file LEGGIMI.md per attivarlo.",
-        false
-      );
-      return;
+    function setStatus(msg, errore) {
+      if (!status) { return; }
+      status.textContent = msg;
+      status.hidden = false;
+      status.classList.toggle("form-status--error", Boolean(errore));
+      status.setAttribute("role", "status");
     }
 
-    var button = form.querySelector("button[type='submit']");
-    if (button) { button.disabled = true; button.textContent = "Invio in corso…"; }
+    campi.forEach(function (el) {
+      el.addEventListener("input", function () { pulisci(el); });
+      el.addEventListener("change", function () { pulisci(el); });
+    });
 
-    fetch(endpoint, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" }
-    })
-      .then(function (res) {
-        if (!res.ok) { throw new Error("Invio non riuscito"); }
-        form.reset();
-        setStatus("Messaggio inviato. Ti risponderò entro due giorni lavorativi.", false);
-      })
-      .catch(function () {
-        setStatus(
-          "L'invio non è andato a buon fine. Puoi riprovare tra qualche minuto o scrivere direttamente all'indirizzo email indicato qui accanto.",
-          true
-        );
-      })
-      .finally(function () {
-        if (button) { button.disabled = false; button.textContent = "Invia il messaggio"; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var primoErrore = null;
+      campi.forEach(function (el) {
+        pulisci(el);
+        var msg = messaggioErrore(el);
+        if (msg) {
+          mostra(el, msg);
+          primoErrore = primoErrore || el;
+        }
       });
-  });
+
+      if (primoErrore) {
+        setStatus("Il messaggio non è stato inviato: controlla i campi segnalati.", true);
+        primoErrore.focus();
+        return;
+      }
+
+      var endpoint = form.getAttribute("action");
+      if (!endpoint || endpoint.indexOf("SOSTITUIRE") !== -1) {
+        setStatus(
+          "Anteprima: i dati sono corretti, ma il modulo non è ancora collegato a un servizio di invio. " +
+          "Vedi il file LEGGIMI.md per attivarlo.",
+          false
+        );
+        return;
+      }
+
+      var button = form.querySelector("button[type='submit']");
+      var etichetta = button ? button.textContent : "";
+      if (button) { button.disabled = true; button.textContent = "Invio in corso…"; }
+
+      fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          if (!res.ok) { throw new Error("Invio non riuscito"); }
+          form.reset();
+          setStatus("Messaggio inviato. Ti risponderò entro due giorni lavorativi.", false);
+        })
+        .catch(function () {
+          setStatus(
+            "L'invio non è andato a buon fine. Puoi riprovare tra qualche minuto oppure scrivere " +
+            "direttamente all'indirizzo email indicato in fondo alla pagina.",
+            true
+          );
+        })
+        .finally(function () {
+          if (button) { button.disabled = false; button.textContent = etichetta; }
+        });
+    });
+  }
+
+  document.querySelectorAll("form[data-validate]").forEach(preparaForm);
 })();

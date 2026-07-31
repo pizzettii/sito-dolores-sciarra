@@ -34,14 +34,16 @@
     </button>
     <nav class="nav" id="nav-principale" data-open="false" aria-label="Navigazione principale">
       <ul class="nav__list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="chi-sono.html">Chi sono</a></li>
-        <li><a href="approccio.html">Approccio</a></li>
-        <li><a href="aree-di-intervento.html">Aree di intervento</a></li>
-        <li><a href="gioco-azzardo-e-dipendenze.html">Gioco d'azzardo</a></li>
-        <li><a href="come-lavoro.html" aria-current="page">Come lavoro</a></li>
-        <li><a href="domande-frequenti.html">Domande frequenti</a></li>
-        <li class="nav__cta"><a href="contatti.html">Contatti</a></li>
+        <li class="nav__item"><a href="index.html">Home</a></li>
+        <li class="nav__item"><a href="chi-sono.html">Chi sono</a></li>
+        <li class="nav__item"><a href="approccio.html">Approccio</a></li>
+        <li class="nav__item nav__item--has-sub" data-open="false">
+          <button class="nav__sub-toggle" type="button" aria-expanded="false" aria-controls="sottomenu-aree">Aree di intervento <svg class="nav__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav__sub" id="sottomenu-aree"><li><a href="aree-di-intervento.html">Tutte le aree</a></li><li><a href="gioco-azzardo-e-dipendenze.html">Gioco d'azzardo e dipendenze</a></li></ul>
+        </li>
+        <li class="nav__item"><a href="come-lavoro.html" aria-current="page">Come lavoro</a></li>
+        <li class="nav__item"><a href="domande-frequenti.html">Domande frequenti</a></li>
+        <li class="nav__item nav__cta"><a href="contatti.html">Contatti</a></li>
       </ul>
     </nav>
   </div>
@@ -145,9 +147,17 @@
         </ul>
       </div>
     </div>
+    <div class="footer-alert" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13.5"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>
+        <p class="footer-alert__title">Questo sito non &egrave; un servizio di emergenza</p>
+        <p>Non &egrave; garantita una risposta immediata ai messaggi. Se sei in pericolo o in una situazione di crisi, chiama il <a href="tel:112">112</a> oppure rivolgiti al <strong>Pronto Soccorso</strong> pi&ugrave; vicino.</p>
+        <p>Per il gioco d&rsquo;azzardo &egrave; attivo il numero verde nazionale, anonimo e gratuito, dell&rsquo;Istituto Superiore di Sanit&agrave;: <a href="tel:800558822">800 558822</a>, dal luned&igrave; al venerd&igrave;.</p>
+      </div>
+    </div>
     <div class="footer__legal">
       <p><strong>Dott.ssa Dolores Sciarra</strong> &mdash; Psicologa &mdash; Iscrizione all'Ordine delle Psicologhe e degli Psicologi del Veneto n. 00000 &mdash; P. IVA 00000000000</p>
-      <p>Questo sito ha finalit&agrave; informative e non sostituisce una valutazione clinica. <strong>Non &egrave; un servizio di emergenza:</strong> in caso di urgenza chiama il 112 o rivolgiti al Pronto Soccorso pi&ugrave; vicino.</p>
+      <p>Questo sito ha finalit&agrave; informative e non sostituisce una valutazione clinica.</p>
       <p>&copy; <span data-anno>2026</span> Dolores Sciarra. Tutti i diritti riservati.</p>
     </div>
   </div>

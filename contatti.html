@@ -34,14 +34,16 @@
     </button>
     <nav class="nav" id="nav-principale" data-open="false" aria-label="Navigazione principale">
       <ul class="nav__list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="chi-sono.html">Chi sono</a></li>
-        <li><a href="approccio.html">Approccio</a></li>
-        <li><a href="aree-di-intervento.html">Aree di intervento</a></li>
-        <li><a href="gioco-azzardo-e-dipendenze.html">Gioco d'azzardo</a></li>
-        <li><a href="come-lavoro.html">Come lavoro</a></li>
-        <li><a href="domande-frequenti.html">Domande frequenti</a></li>
-        <li class="nav__cta"><a href="contatti.html" aria-current="page">Contatti</a></li>
+        <li class="nav__item"><a href="index.html">Home</a></li>
+        <li class="nav__item"><a href="chi-sono.html">Chi sono</a></li>
+        <li class="nav__item"><a href="approccio.html">Approccio</a></li>
+        <li class="nav__item nav__item--has-sub" data-open="false">
+          <button class="nav__sub-toggle" type="button" aria-expanded="false" aria-controls="sottomenu-aree">Aree di intervento <svg class="nav__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav__sub" id="sottomenu-aree"><li><a href="aree-di-intervento.html">Tutte le aree</a></li><li><a href="gioco-azzardo-e-dipendenze.html">Gioco d'azzardo e dipendenze</a></li></ul>
+        </li>
+        <li class="nav__item"><a href="come-lavoro.html">Come lavoro</a></li>
+        <li class="nav__item"><a href="domande-frequenti.html">Domande frequenti</a></li>
+        <li class="nav__item nav__cta"><a href="contatti.html" aria-current="page">Contatti</a></li>
       </ul>
     </nav>
   </div>
@@ -70,26 +72,30 @@
              Esempio Formspree:  action="https://formspree.io/f/xxxxxxxx"
              Su Netlify basta invece l'attributo data-netlify="true" (gia' presente). -->
         <form class="form" id="form-contatti" method="post" action="SOSTITUIRE-CON-ENDPOINT"
-              name="contatti" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+              name="contatti" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
           <input type="hidden" name="form-name" value="contatti">
           <p hidden><label>Non compilare questo campo: <input name="bot-field"></label></p>
 
           <div class="field">
             <label for="nome">Nome *</label>
-            <input type="text" id="nome" name="nome" autocomplete="given-name" required>
+            <input type="text" id="nome" name="nome" autocomplete="given-name" required data-min="2"
+                   data-msg="Scrivi il nome con cui vuoi che ti risponda.">
             <p class="field-error" id="nome-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
             <label for="email">Email *</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" required data-rule="email"
+                   data-msg="Serve un indirizzo per poterti rispondere."
+                   data-msg-format="Controlla l'indirizzo email.">
             <p class="hint">La uso solo per risponderti.</p>
             <p class="field-error" id="email-error" aria-live="polite"></p>
           </div>
 
           <div class="field">
             <label for="telefono">Telefono <span class="hint">(facoltativo)</span></label>
-            <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" data-rule="telefono"
+                   data-msg-format="Il numero contiene caratteri non validi.">
             <p class="hint">Compilalo solo se preferisci essere ricontattato per telefono.</p>
             <p class="field-error" id="telefono-error" aria-live="polite"></p>
           </div>
@@ -108,13 +114,15 @@
 
           <div class="field">
             <label for="messaggio">Messaggio *</label>
-            <textarea id="messaggio" name="messaggio" required></textarea>
+            <textarea id="messaggio" name="messaggio" required data-min="10"
+                      data-msg="Scrivi almeno una frase: bastano poche righe."></textarea>
             <p class="hint">Non servono dettagli clinici: scrivi solo quello con cui ti senti a tuo agio.</p>
             <p class="field-error" id="messaggio-error" aria-live="polite"></p>
           </div>
 
           <div class="field field--check">
-            <input type="checkbox" id="consenso" name="consenso" value="si" required>
+            <input type="checkbox" id="consenso" name="consenso" value="si" required
+                   data-msg="Per inviare il messaggio serve il consenso al trattamento dei dati.">
             <label for="consenso">Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta. *</label>
             <p class="field-error" id="consenso-error" aria-live="polite"></p>
           </div>
@@ -189,9 +197,17 @@
         </ul>
       </div>
     </div>
+    <div class="footer-alert" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13.5"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>
+        <p class="footer-alert__title">Questo sito non &egrave; un servizio di emergenza</p>
+        <p>Non &egrave; garantita una risposta immediata ai messaggi. Se sei in pericolo o in una situazione di crisi, chiama il <a href="tel:112">112</a> oppure rivolgiti al <strong>Pronto Soccorso</strong> pi&ugrave; vicino.</p>
+        <p>Per il gioco d&rsquo;azzardo &egrave; attivo il numero verde nazionale, anonimo e gratuito, dell&rsquo;Istituto Superiore di Sanit&agrave;: <a href="tel:800558822">800 558822</a>, dal luned&igrave; al venerd&igrave;.</p>
+      </div>
+    </div>
     <div class="footer__legal">
       <p><strong>Dott.ssa Dolores Sciarra</strong> &mdash; Psicologa &mdash; Iscrizione all'Ordine delle Psicologhe e degli Psicologi del Veneto n. 00000 &mdash; P. IVA 00000000000</p>
-      <p>Questo sito ha finalit&agrave; informative e non sostituisce una valutazione clinica. <strong>Non &egrave; un servizio di emergenza:</strong> in caso di urgenza chiama il 112 o rivolgiti al Pronto Soccorso pi&ugrave; vicino.</p>
+      <p>Questo sito ha finalit&agrave; informative e non sostituisce una valutazione clinica.</p>
       <p>&copy; <span data-anno>2026</span> Dolores Sciarra. Tutti i diritti riservati.</p>
     </div>
   </div>

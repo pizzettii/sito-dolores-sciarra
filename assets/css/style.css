@@ -423,3 +423,140 @@ h2.section__head { margin-bottom: 2rem; }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* =========================================================
+   Miglioramenti UX — menu, schede area, CTA, callout, form, footer
+   ========================================================= */
+
+:root { --alert: #E8B96B; }
+
+/* ---------- 1. Sottomenu di navigazione ---------- */
+.nav__item { position: relative; }
+
+.nav__sub-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0.2rem; font: inherit; font-weight: 500; color: var(--ink);
+  cursor: pointer; text-align: left;
+}
+.nav__chevron { width: 0.85rem; height: 0.85rem; flex: none; transition: transform 0.18s ease; }
+.nav__item[data-open="true"] .nav__chevron { transform: rotate(180deg); }
+
+.nav__sub { list-style: none; margin: 0; padding: 0; display: none; }
+.nav__item[data-open="true"] .nav__sub { display: block; }
+.nav__sub a { padding-left: 1.2rem !important; }
+.nav__item--current > .nav__sub-toggle { color: var(--accent); font-weight: 700; }
+
+@media (min-width: 1000px) {
+  .nav__sub-toggle {
+    width: auto; border-bottom: 0; padding: 0.3rem 0; font-size: 0.95rem;
+  }
+  .nav__sub {
+    position: absolute; top: calc(100% + 0.7rem); left: -0.9rem; min-width: 16.5rem;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0.45rem; box-shadow: 0 14px 30px rgba(22, 38, 43, 0.13); z-index: 60;
+  }
+  .nav__sub a {
+    display: block; padding: 0.6rem 0.85rem !important; border-radius: 8px; font-size: 0.95rem;
+  }
+  .nav__sub a:hover { background: var(--accent-tint); color: var(--accent-dark); }
+  .nav__item--current > .nav__sub-toggle { box-shadow: inset 0 -2px 0 var(--accent); }
+}
+
+/* ---------- 2. Schede delle aree principali ---------- */
+.card.area-card { display: grid; gap: 1.15rem; align-content: start; }
+.area-card__head { display: flex; gap: 0.9rem; align-items: flex-start; }
+.area-card__icon {
+  flex: none; width: 2.9rem; height: 2.9rem; border-radius: 12px;
+  background: var(--accent-tint); display: grid; place-items: center;
+}
+.area-card__icon svg { width: 1.55rem; height: 1.55rem; }
+.area-card h3 { margin: 0 0 0.3em; }
+.area-card__lead { color: var(--ink-soft); margin: 0; }
+
+.spec__title {
+  font-size: var(--step--1); font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 0.6rem;
+}
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tags li {
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.3rem 0.85rem; font-size: var(--step--1); color: var(--ink);
+}
+.section--alt .tags li { background: var(--paper); }
+
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.checks li { position: relative; padding-left: 1.8rem; color: var(--ink-soft); }
+.checks li::before {
+  content: ""; position: absolute; left: 0.25rem; top: 0.42em;
+  width: 0.42rem; height: 0.78rem;
+  border: solid var(--accent); border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- 3. Gerarchia delle chiamate all'azione ---------- */
+.cta-band { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; margin-top: 1.9rem; }
+
+.link-secondary {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-weight: 700; color: var(--accent-dark); text-decoration: none;
+  padding: 0.45rem 0; align-self: start;
+}
+.link-secondary::after { content: "→"; transition: transform 0.18s ease; }
+.link-secondary:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
+.link-secondary:hover::after { transform: translateX(3px); }
+
+/* ---------- 4. Riquadro informativo con icona ---------- */
+.callout.callout--info {
+  display: flex; gap: 1.05rem; align-items: flex-start;
+  background: var(--accent-tint); border-left: 4px solid var(--accent);
+}
+.callout__icon { flex: none; width: 1.7rem; height: 1.7rem; margin-top: 0.1rem; }
+.callout__icon svg { width: 100%; height: 100%; }
+.callout--info p { color: var(--ink); }
+
+/* ---------- 5. Modulo di contatto integrato ---------- */
+.form-card {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2.2rem);
+}
+.section--alt .form-card { background: #fff; }
+.form-card .form { max-width: none; }
+
+.form-card__trust {
+  display: flex; gap: 0.85rem; align-items: flex-start;
+  background: var(--accent-tint); border-radius: 10px;
+  padding: 1rem 1.2rem; margin-bottom: 1.7rem; font-size: var(--step--1);
+}
+.form-card__trust svg { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
+
+.form-card__note {
+  font-size: var(--step--1); color: var(--ink-soft);
+  border-top: 1px solid var(--line); padding-top: 1.1rem; margin: 0;
+}
+
+/* ---------- 6. Avviso emergenze nel footer ---------- */
+.footer-alert {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid #32464B; border-left: 4px solid var(--alert);
+  border-radius: 12px; padding: 1.2rem 1.4rem;
+  margin-top: 2.5rem;
+}
+.footer-alert svg { flex: none; width: 1.6rem; height: 1.6rem; color: var(--alert); margin-top: 0.1rem; }
+.footer-alert p { margin: 0 0 0.5em; color: #EDEAE3; font-size: var(--step--1); }
+.footer-alert p:last-child { margin-bottom: 0; }
+.footer-alert__title {
+  font-weight: 700; color: #fff !important; font-size: var(--step-0) !important;
+  letter-spacing: 0.01em;
+}
+.footer-alert a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+.footer-alert strong { color: #fff; }
+.site-footer .footer__legal { margin-top: 1.5rem; }
+
+@media (max-width: 520px) {
+  .footer-alert { flex-direction: column; gap: 0.7rem; }
+  .cta-band { gap: 0.6rem 1.2rem; }
+  .cta-band .btn { width: 100%; justify-content: center; }
+}
