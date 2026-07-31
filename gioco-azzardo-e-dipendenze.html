@@ -55,6 +55,10 @@
     <p class="eyebrow reveal">Area di specializzazione</p>
     <h1 class="reveal">Gioco d'azzardo e dipendenze comportamentali</h1>
     <p class="lead reveal">Se sei arrivato fin qui, forse hai gi&agrave; provato a fermarti da solo. Questa pagina serve a spiegarti perch&eacute; non &egrave; una questione di forza di volont&agrave;, e che cosa si pu&ograve; fare concretamente.</p>
+    <div class="cta-band reveal">
+      <a class="btn btn--primary" href="#scrivimi">Scrivimi in privato</a>
+      <a class="link-secondary" href="#comportamentali">Vai alle dipendenze senza sostanza</a>
+    </div>
   </div>
 </section>
 
@@ -63,6 +67,16 @@
     <h2 class="reveal">Quando il gioco diventa un problema</h2>
     <div class="reveal">
       <p>Non esiste una soglia di denaro o di ore oltre la quale &laquo;scatta&raquo; il problema. Quello che conta &egrave; il rapporto tra te e il gioco: quanto spazio occupa, quanto riesci davvero a decidere e che cosa succede quando provi a fermarti.</p>
+      <div class="spec" style="margin-bottom:1.6rem">
+        <p class="spec__title">Le forme pi&ugrave; frequenti</p>
+        <ul class="tags">
+          <li>Slot e VLT</li>
+          <li>Scommesse sportive</li>
+          <li>Gratta e vinci</li>
+          <li>Poker e casin&ograve; online</li>
+          <li>App con denaro reale</li>
+        </ul>
+      </div>
       <p>Sono segnali che vale la pena guardare da vicino:</p>
       <ul class="list-check">
         <li>Giochi somme maggiori o pi&ugrave; a lungo di quanto avevi deciso.</li>
@@ -73,9 +87,14 @@
         <li>Se provi a smettere ti senti irrequieto, teso o irritabile.</li>
         <li>Il gioco ha gi&agrave; avuto conseguenze sul lavoro, sugli studi o su una relazione importante.</li>
       </ul>
-      <div class="callout">
+      <div class="callout callout--info">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><line x1="12" y1="11" x2="12" y2="16.5"/><line x1="12" y1="7.6" x2="12.01" y2="7.6"/></svg>
+        </span>
+        <div>
         <h3>Questa non &egrave; una diagnosi</h3>
         <p>Riconoscerti in uno o pi&ugrave; punti non significa avere un disturbo: significa che c'&egrave; qualcosa che merita di essere guardato con calma, possibilmente non da solo. Una valutazione si fa in un colloquio, non con una lista.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -178,8 +197,73 @@
       <p>Sul territorio, i <strong>Ser.D.</strong> delle aziende sanitarie locali offrono percorsi gratuiti per il disturbo da gioco d'azzardo.</p>
     </div>
     <div class="btn-row reveal">
-      <a class="btn btn--primary" href="contatti.html">Scrivimi in privato</a>
-      <a class="btn btn--ghost" href="domande-frequenti.html">Domande frequenti</a>
+      <a class="btn btn--primary" href="#scrivimi">Scrivimi in privato</a>
+      <a class="link-secondary" href="domande-frequenti.html">Leggi le domande frequenti</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="scrivimi">
+  <div class="container narrow">
+    <div class="section__head reveal">
+      <p class="eyebrow">Primo contatto</p>
+      <h2>Scrivimi in privato</h2>
+      <p class="lead">Bastano due righe. Non servono cifre, date o dettagli: a quello serve il primo colloquio.</p>
+    </div>
+
+    <div class="form-card reveal">
+      <p class="form-card__trust">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 4.2 6v6c0 4.6 3.3 8.4 7.8 9.4 4.5-1 7.8-4.8 7.8-9.4V6z"/><polyline points="9 12 11.3 14.3 15.4 10.2"/></svg>
+        <span>Quello che scrivi lo leggo solo io. Come psicologa sono tenuta al <strong>segreto professionale</strong> previsto dal Codice Deontologico: n&eacute; il contenuto del messaggio n&eacute; il fatto stesso che tu mi abbia scritto vengono condivisi con nessuno, familiari compresi.</span>
+      </p>
+
+      <div class="form-status" id="form-status-gioco" hidden></div>
+
+      <!-- CONFIGURAZIONE INVIO: sostituire action="SOSTITUIRE-CON-ENDPOINT". Vedi LEGGIMI.md -->
+      <form class="form" id="form-gioco" method="post" action="SOSTITUIRE-CON-ENDPOINT"
+            name="contatti-gioco" data-netlify="true" netlify-honeypot="bot-field"
+            data-status="form-status-gioco" data-validate novalidate>
+        <input type="hidden" name="form-name" value="contatti-gioco">
+        <p hidden><label>Non compilare questo campo: <input name="bot-field"></label></p>
+
+        <div class="field">
+          <label for="gioco-nome">Nome *</label>
+          <input type="text" id="gioco-nome" name="nome" autocomplete="given-name" required data-min="2"
+                 data-msg="Scrivi il nome con cui vuoi che ti risponda.">
+          <p class="hint">Anche solo il nome di battesimo, se preferisci.</p>
+          <p class="field-error" id="gioco-nome-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="gioco-recapito">Email o telefono *</label>
+          <input type="text" id="gioco-recapito" name="recapito" autocomplete="email" required data-rule="contatto"
+                 data-msg="Serve un recapito per poterti rispondere."
+                 data-msg-format="Controlla il recapito: inserisci un indirizzo email valido oppure un numero di telefono.">
+          <p class="hint">Se preferisci essere ricontattato su WhatsApp, lascia il numero: ti scrivo l&igrave;.</p>
+          <p class="field-error" id="gioco-recapito-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="gioco-messaggio">Cosa ti porta qui *</label>
+          <textarea id="gioco-messaggio" name="messaggio" required data-min="10"
+                    data-msg="Scrivi almeno una frase: bastano poche righe."></textarea>
+          <p class="hint">Scrivi solo quello con cui ti senti a tuo agio. Puoi anche scrivere per una persona cara.</p>
+          <p class="field-error" id="gioco-messaggio-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field field--check">
+          <input type="checkbox" id="gioco-consenso" name="consenso" value="si" required
+                 data-msg="Per inviare il messaggio serve il consenso al trattamento dei dati.">
+          <label for="gioco-consenso">Ho letto l&rsquo;<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta. *</label>
+          <p class="field-error" id="gioco-consenso-error" aria-live="polite"></p>
+        </div>
+
+        <div>
+          <button class="btn btn--primary" type="submit">Invia il messaggio</button>
+        </div>
+
+        <p class="form-card__note">I dati servono soltanto a risponderti: niente newsletter, nessuna cessione a terzi, nessun tracciamento pubblicitario. Puoi chiederne la cancellazione in qualsiasi momento. Ti rispondo di solito entro due giorni lavorativi.</p>
+      </form>
     </div>
   </div>
 </section>
